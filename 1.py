@@ -134,8 +134,8 @@ def 函数名（形参a，形参b）：
     格式：def func(**kwargs):
     作用：可以扩展函数的功能
 """
-# def func(name1,age,sex):
-#     print(name1,age,sex)
+# def func(name,age,sex):
+#     print(name,age,sex)
 # func("张三","李四","王五")
 
 # def func(b,a=12):
@@ -287,4 +287,29 @@ def 函数名（形参a，形参b）：
 #     print("我是实参")
 # login_login()
 #
-#
+import os # 用于文件和目录操作
+import logging # 用于记录日志信息
+'''
+1.程序调试
+2.了解软件程序运行情况是否正常
+3.软件程序运行故障分析与问题定位
+级别
+'''
+# logging.debug("我是debug")
+# logging.info("我是info")
+# logging.warning("我是warning")
+# logging.error("我是error")
+# logging.critical("我是critical")
+
+# logging默认的level就是warning，只会显示级别大于等于warning的日志信息
+# logging.basicConfig() # 配置root logger 的参数
+# 1. filemane:指定日志文件的文件名。日志存放位置
+# 3. level：指定日志显示级别，默认是warning
+# 4.format: 指定日志信息的输出格式
+logging.basicConfig(filename="log.log",filemode="a",level=logging.INFO,format="%(levelname)s:%(asctime)s\t%(message)s")
+# logging.basicConfig(filename="log.log",filemode="a",level=logging.INFO,format="%(levelname)s:\t%(asctime)s")
+logging.debug("debug")
+logging.info("info")
+logging.warning("warning")
+logging.error("error")
+logging.critical("critical")
